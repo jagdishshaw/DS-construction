@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="flex-1">
+      <main className="w-full min-w-0 flex-1">
         <Hero />
         <CompanyStats />
         <About />
@@ -35,3 +35,4 @@ export default function Home() {
     </>
   );
 }
+

@@ -78,22 +78,22 @@ export default function CompanyStats() {
   return (
     <section
       ref={ref}
-      className="bg-navy-dark border-y border-white/10 py-10 text-white"
+      className="w-full bg-navy-dark border-y border-white/10 py-10 text-white"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
           {stats.map((stat, idx) => {
             const Icon = stat.icon;
             return (
               <div
                 key={stat.label}
-                className="flex items-center gap-4 bg-white/5 rounded-2xl p-4 sm:p-5 border border-white/10"
+                className="flex min-w-0 items-center gap-4 bg-white/5 rounded-2xl p-4 sm:p-5 border border-white/10"
               >
                 <div className="w-12 h-12 rounded-xl bg-orange/15 flex items-center justify-center shrink-0">
                   <Icon size={22} className="text-orange" />
                 </div>
-                <div>
-                  <div className="text-2xl sm:text-3xl font-bold text-white">
+                <div className="min-w-0">
+                  <div className="break-words text-2xl sm:text-3xl font-bold leading-tight text-white">
                     {stat.displayOverride
                       ? stat.displayOverride
                       : `${counts[idx]}${stat.suffix}`}
@@ -113,3 +113,4 @@ export default function CompanyStats() {
     </section>
   );
 }
+
